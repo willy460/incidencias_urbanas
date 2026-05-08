@@ -1,0 +1,30 @@
+:root {
+    --azul-principal: #0F172A;
+    --azul-secundario: #1E293B;
+    --verde-principal: #16A34A;
+    --verde-hover: #15803D;
+    --beige: #F8FAFC;
+    --gris: #E2E8F0;
+    --texto: #0F172A;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+body {
+    background-color: var(--beige);
+    color: var(--texto);
+}
+
+button {
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+button:hover {
+    opacity: 0.9;
+}
