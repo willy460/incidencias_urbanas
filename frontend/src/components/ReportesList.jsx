@@ -1,24 +1,24 @@
 import api from "../services/api";
 
-function ReportesList({ reportes, cargarReportes }) {
+function ReportesList({
+
+    reportes,
+    cargarReportes
+
+}) {
 
     const eliminarReporte = async (id) => {
 
-        const confirmar = window.confirm("¿Eliminar reporte?");
+        await api.delete(`/reportes/${id}`);
 
-        if (!confirmar) return;
+        cargarReportes();
+    };
 
-        try {
+    const finalizarReporte = async (id) => {
 
-            await api.delete(`/reportes/${id}`);
+        await api.put(`/reportes/finalizar/${id}`);
 
-            alert("Reporte eliminado");
-
-            cargarReportes();
-
-        } catch (error) {
-            console.log(error);
-        }
+        cargarReportes();
     };
 
     return (
@@ -26,48 +26,67 @@ function ReportesList({ reportes, cargarReportes }) {
         <div>
 
             <h2 style={styles.title}>
-                Mis Reportes
+                Reportes
             </h2>
 
             {reportes.map((reporte) => (
 
-                <div key={reporte[0]} style={styles.card}>
+                <div
+                    key={reporte[0]}
+                    style={styles.card}
+                >
 
-                    <div style={styles.header}>
+                    <h3>
+                        {reporte[1]}
+                    </h3>
 
-                        <h3>{reporte[1]}</h3>
+                    <p>
+                        Categoría:
+                        {" "}
+                        {reporte[6]}
+                    </p>
+
+                    <p>
+                        Fecha:
+                        {" "}
+                        {new Date(reporte[2]).toLocaleString()}
+                    </p>
+
+                    {reporte[5] && (
+
+                        <img
+                            src={`http://127.0.0.1:8000/${reporte[5]}`}
+                            alt="reporte"
+                            style={styles.image}
+                        />
+
+                    )}
+
+                    <div style={styles.buttons}>
 
                         <button
-                            style={styles.deleteButton}
-                            onClick={() => eliminarReporte(reporte[0])}
+                            style={styles.finalizar}
+                            onClick={() =>
+                                finalizarReporte(reporte[0])
+                            }
+                        >
+                            Finalizar
+                        </button>
+
+                        <button
+                            style={styles.eliminar}
+                            onClick={() =>
+                                eliminarReporte(reporte[0])
+                            }
                         >
                             Eliminar
                         </button>
 
                     </div>
 
-                    <p>
-                        Fecha: {new Date(reporte[2]).toLocaleString()}
-                    </p>
-
-                    <p>
-                        Latitud: {reporte[3]}
-                    </p>
-
-                    <p>
-                        Longitud: {reporte[4]}
-                    </p>
-
-                    {reporte[5] && (
-                        <img
-                            src={`http://127.0.0.1:8000/${reporte[5]}`}
-                            alt="reporte"
-                            style={styles.image}
-                        />
-                    )}
-
                 </div>
             ))}
+
         </div>
     );
 }
@@ -75,37 +94,65 @@ function ReportesList({ reportes, cargarReportes }) {
 const styles = {
 
     title: {
-        fontSize: "24px",
+
         marginBottom: "20px"
     },
 
     card: {
+
         backgroundColor: "white",
+
         padding: "20px",
-        marginBottom: "15px",
-        borderRadius: "12px"
-    },
 
-    header: {
-        display: "flex",
-        justifyContent: "space-between",
-        alignItems: "center",
-        marginBottom: "10px"
-    },
+        borderRadius: "15px",
 
-    deleteButton: {
-        backgroundColor: "#EF4444",
-        color: "white",
-        border: "none",
-        padding: "10px 15px",
-        borderRadius: "8px",
-        cursor: "pointer"
+        marginBottom: "20px"
     },
 
     image: {
+
         width: "100%",
-        maxWidth: "300px",
+
+        maxWidth: "350px",
+
+        marginTop: "15px",
+
         borderRadius: "10px"
+    },
+
+    buttons: {
+
+        display: "flex",
+
+        gap: "10px",
+
+        marginTop: "15px"
+    },
+
+    finalizar: {
+
+        backgroundColor: "#2563EB",
+
+        color: "white",
+
+        border: "none",
+
+        padding: "10px 15px",
+
+        borderRadius: "8px"
+    },
+
+    eliminar: {
+
+        backgroundColor: "#DC2626",
+
+        color: "white",
+
+        border: "none",
+
+        padding: "10px 15px",
+
+        borderRadius: "8px"
     }
 };
 

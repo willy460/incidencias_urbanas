@@ -1,30 +1,54 @@
 import { useState } from "react";
+
 import api from "../services/api";
-import { useNavigate } from "react-router-dom";
+
+import {
+
+    useNavigate
+
+} from "react-router-dom";
 
 function Login() {
 
     const navigate = useNavigate();
-
     const [correo, setCorreo] = useState("");
     const [contrasena, setContrasena] = useState("");
-
     const handleLogin = async () => {
+
+        if (!correo || !contrasena) {
+
+            alert("Completa todos los campos");
+
+            return;
+        }
 
         try {
 
-            const response = await api.post("/login", null, {
-                params: {
-                    correo,
-                    contrasena
-                }
-            });
+            const response = await api.post(
 
-            localStorage.setItem("token", response.data.access_token);
+                "/login",
+
+                null,
+
+                {
+                    params: {
+                        correo,
+                        contrasena
+                    }
+                }
+            );
+
+            localStorage.setItem(
+
+                "token",
+
+                response.data.access_token
+            );
 
             navigate("/dashboard");
 
         } catch (error) {
+
             alert("Credenciales incorrectas");
         }
     };
@@ -39,18 +63,28 @@ function Login() {
                     Incidencias Urbanas
                 </h1>
 
+                <p style={styles.subtitle}>
+                    Sistema Digital de Reporte Ciudadano
+                </p>
+
                 <input
                     type="email"
-                    placeholder="Correo"
+                    placeholder="Correo electrónico"
                     style={styles.input}
-                    onChange={(e) => setCorreo(e.target.value)}
+                    value={correo}
+                    onChange={(e) =>
+                        setCorreo(e.target.value)
+                    }
                 />
 
                 <input
                     type="password"
                     placeholder="Contraseña"
                     style={styles.input}
-                    onChange={(e) => setContrasena(e.target.value)}
+                    value={contrasena}
+                    onChange={(e) =>
+                        setContrasena(e.target.value)
+                    }
                 />
 
                 <button
@@ -59,6 +93,22 @@ function Login() {
                 >
                     Iniciar Sesión
                 </button>
+
+                <p style={styles.registerText}>
+
+                    ¿No tienes cuenta?
+
+                    <span
+                        style={styles.link}
+                        onClick={() =>
+                            navigate("/registro")
+                        }
+                    >
+                        {" "}
+                        Registrarme
+                    </span>
+
+                </p>
 
             </div>
 
@@ -69,41 +119,107 @@ function Login() {
 const styles = {
 
     container: {
-        height: "100vh",
+
+        minHeight: "100vh",
+
         display: "flex",
+
         justifyContent: "center",
+
         alignItems: "center",
-        backgroundColor: "#F5F0E6"
+
+        background:
+            "linear-gradient(135deg, #0F172A, #1E293B)"
     },
 
     card: {
+
+        width: "400px",
+
         backgroundColor: "white",
+
         padding: "40px",
-        borderRadius: "15px",
-        width: "350px",
-        boxShadow: "0px 0px 10px rgba(0,0,0,0.2)"
+
+        borderRadius: "20px",
+
+        boxShadow: "0 10px 30px rgba(0,0,0,0.25)"
     },
 
     title: {
+
         textAlign: "center",
-        color: "#1E3A5F"
+
+        color: "#0F172A",
+
+        fontSize: "34px",
+
+        marginBottom: "10px"
+    },
+
+    subtitle: {
+
+        textAlign: "center",
+
+        color: "#64748B",
+
+        marginBottom: "30px"
     },
 
     input: {
+
         width: "100%",
-        padding: "12px",
-        marginBottom: "15px",
-        borderRadius: "8px",
-        border: "1px solid #ccc"
+
+        padding: "14px",
+
+        marginBottom: "18px",
+
+        borderRadius: "10px",
+
+        border: "1px solid #CBD5E1",
+
+        fontSize: "15px",
+
+        outline: "none"
     },
 
     button: {
+
         width: "100%",
-        padding: "12px",
-        backgroundColor: "#4F8A6B",
+
+        padding: "14px",
+
+        backgroundColor: "#16A34A",
+
         color: "white",
+
         border: "none",
-        borderRadius: "8px",
+
+        borderRadius: "10px",
+
+        fontSize: "16px",
+
+        fontWeight: "bold",
+
+        cursor: "pointer",
+
+        transition: "0.3s"
+    },
+
+    registerText: {
+
+        marginTop: "20px",
+
+        textAlign: "center",
+
+        color: "#475569"
+    },
+
+    link: {
+
+        color: "#2563EB",
+
+        fontWeight: "bold",
+
         cursor: "pointer"
     }
 };
